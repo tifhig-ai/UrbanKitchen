@@ -571,8 +571,11 @@ textarea {
 }
 
 .tabbar[data-tabs="2"] { grid-template-columns: repeat(2, 1fr); }
+.tabbar[data-tabs="3"] { grid-template-columns: repeat(3, 1fr); }
 .tabbar[data-tabs="5"] { grid-template-columns: repeat(5, 1fr); }
 .tabbar[data-tabs="5"] button { font-size: 0.62rem; letter-spacing: 0.03em; padding: 0 2px; }
+.tabbar[data-tabs="6"] { grid-template-columns: repeat(6, 1fr); }
+.tabbar[data-tabs="6"] button { font-size: 0.58rem; letter-spacing: 0.02em; padding: 0 1px; }
 
 .inventory-tools { margin: 12px 0 18px; padding: 14px; }
 .inventory-tools .section-title { margin-top: 0; }
@@ -1313,3 +1316,19 @@ textarea {
   font-weight: 700;
   text-align: center;
 }
+
+.guest-tools { display: grid; gap: 12px; }
+.guest-lookup { display: grid; gap: 10px; }
+.guest-card, .guest-admin {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.guest-card h2 { margin: 0; letter-spacing: 0.08em; }
+.guest-list, .guest-messages { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guest-messages p { margin: 4px 0 0; color: var(--muted); }
+.guest-actions { display: flex; gap: 16px; align-items: center; }
+.guest-link { overflow-wrap: anywhere; }

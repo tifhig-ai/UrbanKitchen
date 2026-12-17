@@ -31,6 +31,21 @@
 /june-special
   Cache-Control: public, max-age=0, must-revalidate
 
+/table
+  Cache-Control: public, max-age=0, must-revalidate
+
+/table/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sms-terms
+  Cache-Control: public, max-age=0, must-revalidate
+
+/table.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/table.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /styles.css
   Cache-Control: public, max-age=0, must-revalidate
 

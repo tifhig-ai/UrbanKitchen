@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How was your visit | Urban Kitchen</title>
+    <meta name="description" content="Tell Urban Kitchen how your visit was, and leave a Google review if you'd like." />
+    <link rel="canonical" href="https://urbankitchen-pg.com/table/feedback" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#070706" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/table.css" />
+  </head>
+  <body class="subpage" data-page="feedback">
+    <header class="site-header is-scrolled" data-header>
+      <a class="brand" href="/" aria-label="Urban Kitchen home"><span class="brand-mark">urban.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/about">About</a>
+        <a href="/menu">Menu</a>
+        <a href="/location">Visit</a>
+        <a href="/table">Table offer</a>
+        <a class="nav-reserve" href="/reservations">Reserve a Table</a>
+      </nav>
+    </header>
+    <main class="table-journey">
+      <p class="eyebrow">After the meal</p>
+      <h1>how was <em>your visit?</em></h1>
+      <p class="table-kicker" data-offer="tagline">Pleasant Grove's newest elevated go-to.</p>
+      <section class="review-invite">
+        <h2>Leave a Google review</h2>
+        <p>Every guest gets the same invitation. A star rating here does not change this link.</p>
+        <a class="button button-dark" data-google-review target="_blank" rel="noreferrer" href="https://www.google.com/search?q=Urban+Kitchen+Brunch+House+Pleasant+Grove+Google+review">Leave a Google review</a>
+      </section>
+      <form class="feedback-panel" data-feedback>
+        <p>A private rating for the team.</p>
+        <div class="stars" role="group" aria-label="Rating">
+          <button type="button" data-star="1" aria-pressed="false">1</button>
+          <button type="button" data-star="2" aria-pressed="false">2</button>
+          <button type="button" data-star="3" aria-pressed="false">3</button>
+          <button type="button" data-star="4" aria-pressed="false">4</button>
+          <button type="button" data-star="5" aria-pressed="false">5</button>
+        </div>
+        <div data-note-wrap hidden>
+          <label>A private note to the team
+            <textarea name="note" maxlength="1000" rows="4" placeholder="What should we know?"></textarea>
+          </label>
+          <p class="fine-print">This note stays with Urban Kitchen. It is not posted on Google.</p>
+        </div>
+        <p class="form-error" data-error hidden></p>
+        <button class="button button-outline-dark" type="submit">Send to the team</button>
+      </form>
+      <section data-thanks hidden>
+        <h2>Thank you.</h2>
+        <p>If you have a minute, the Google review above is the same invitation for every guest.</p>
+      </section>
+    </main>
+    <script src="/script.js"></script>
+    <script src="/table.js"></script>
+  </body>
+</html>

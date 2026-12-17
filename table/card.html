@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Table card | Urban Kitchen</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#070706" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/table.css" />
+    <style>
+      body { margin: 0; background: #faf7f0; color: #12110f; font-family: Inter, Arial, sans-serif; }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body data-page="card">
+    <main class="tent-page">
+      <form class="table-number no-print" onsubmit="return false;">
+        <label>Table number
+          <input data-table name="table" inputmode="text" maxlength="8" placeholder="12" />
+        </label>
+        <button class="button" type="button" data-print style="margin-top:12px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#070706;color:#faf7f0;font-weight:700;">Print card</button>
+      </form>
+      <article class="tent">
+        <p class="brand-mark">urban.</p>
+        <p style="letter-spacing:.28em;text-transform:uppercase;font-size:.75rem;color:#d0aa5b;font-weight:700;">Urban Kitchen</p>
+        <h1>scan for your <em>next visit.</em></h1>
+        <p>Pleasant Grove's newest elevated go-to.</p>
+        <img data-qr alt="QR code for the Urban Kitchen table page" width="220" height="220" src="/api/table/qr.svg" />
+        <p data-url>urbankitchen-pg.com/table</p>
+        <p>A free appetizer on your next visit when you share your name and birthday.</p>
+        <p class="fold">Fold · table tent</p>
+      </article>
+    </main>
+    <script src="/table.js"></script>
+  </body>
+</html>

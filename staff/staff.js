@@ -113,6 +113,10 @@ const state = {
   signoffOpen: false,
   signingRoleId: "",
   todayRoleId: "",
+  guestQuery: "",
+  guestLookup: null,
+  guestList: null,
+  guestMessages: null,
   inventory: null,
   inventoryZone: "",
   inventoryQtys: {},
@@ -429,8 +433,8 @@ function itemIsCounted(item) {
 
 function tabbar() {
   const tabs = state.person?.kind === "manager"
-    ? [["report", "Report"], ["shift", "Shift"], ["team", "Team"], ["lists", "Lists"]]
-    : [["mine", "Today"]];
+    ? [["report", "Report"], ["shift", "Shift"], ["team", "Team"], ["lists", "Lists"], ["guests", "Guests"]]
+    : [["mine", "Today"], ["guests", "Guests"]];
   if (canCount()) tabs.push(["inventory", "Count"]);
   return h("nav", { class: "tabbar", "data-tabs": String(tabs.length), "aria-label": state.person?.kind === "manager" ? "Manager" : "Staff" }, tabs.map(([id, label]) => h("button", {
     type: "button",
@@ -529,8 +533,12 @@ function draw(options = {}) {
     render(shell(inventoryView(), { tabs: state.person.kind === "manager" || canCount() }), options);
     return;
   }
+  if (state.tab === "guests") {
+    render(shell(guestsView(), { tabs: true }), options);
+    return;
+  }
   if (state.person.kind === "employee" || state.tab === "mine") {
-    render(shell(checklistView(), { tabs: state.person.kind === "manager" || canCount() }), options);
+    render(shell(checklistView(), { tabs: true }), options);
     return;
   }
   const views = { report: reportView, shift: shiftView, team: teamView, lists: listsView };
@@ -658,6 +666,20 @@ async function openManager() {
 async function openTab(id) {
   if (id === "inventory") {
     await openInventory();
+    return;
+  }
+  if (id === "guests") {
+    state.tab = "guests";
+    state.message = "";
+    try {
+      if (state.person?.kind === "manager") {
+        state.guestList = await api("guest-list", {}, "GET");
+        state.guestMessages = await api("guest-messages", {}, "GET");
+      }
+    } catch (error) {
+      setMessage(error);
+    }
+    draw();
     return;
   }
   state.tab = id;
@@ -3490,6 +3512,118 @@ async function start() {
     setMessage(error);
   }
   draw();
+}
+
+function guestStatusLabel(status) {
+  if (status === "active") return "Valid";
+  if (status === "redeemed") return "Redeemed";
+  if (status === "expired") return "Expired";
+  return status || "Unknown";
+}
+
+function guestsView() {
+  const found = state.guestLookup?.guest;
+  const manager = state.person?.kind === "manager";
+  return h("section", { class: "guest-tools" }, [
+    h("h1", {}, "Guest rewards"),
+    h("p", { class: "lede" }, "Look up a table code or mobile number. Redeeming a valid code adds loyalty points."),
+    h("form", {
+      class: "guest-lookup",
+      onSubmit: async (event) => {
+        event.preventDefault();
+        const q = state.guestQuery.trim();
+        if (!q) return;
+        state.busy = true;
+        draw();
+        try {
+          state.guestLookup = await api("guest-lookup", { q }, "GET");
+          state.message = "";
+        } catch (error) {
+          state.guestLookup = null;
+          setMessage(error);
+        }
+        state.busy = false;
+        draw();
+      },
+    }, [
+      field("Code or mobile", h("input", {
+        type: "search",
+        name: "q",
+        value: state.guestQuery,
+        placeholder: "MAPLE-7K or (801) 555-1212",
+        autocomplete: "off",
+        onInput: (event) => { state.guestQuery = event.target.value; },
+      })),
+      h("button", { class: "button", type: "submit" }, state.busy ? "Looking…" : "Look up"),
+    ]),
+    found ? h("article", { class: "guest-card" }, [
+      h("p", { class: "kicker" }, guestStatusLabel(found.reward.status)),
+      h("h2", {}, found.reward.code),
+      h("p", {}, `${found.name} · ${found.phone}`),
+      h("p", {}, found.email),
+      h("p", {}, `Birthday ${found.birthday.month}/${found.birthday.day} · ${found.loyaltyPoints} points`),
+      h("p", {}, `Expires ${String(found.reward.expiresAt).slice(0, 10)}`),
+      h("p", {}, found.smsOptedOut ? "Texts: opted out" : (found.smsConsent ? "Texts: yes" : "Texts: no consent")),
+      found.reward.redeemedAt ? h("p", {}, `Redeemed ${String(found.reward.redeemedAt).slice(0, 16).replace("T", " ")} by ${found.reward.redeemedBy || "staff"}`) : null,
+      found.reward.status === "active" ? h("button", {
+        class: "button",
+        type: "button",
+        onClick: async () => {
+          state.busy = true;
+          draw();
+          try {
+            const result = await api("guest-redeem", { code: found.reward.code });
+            state.guestLookup = result;
+            const text = result.text?.status === "skipped" || !result.text
+              ? "Redeemed. No text was sent."
+              : `Redeemed. Bring-a-friend text: ${result.text.status}.`;
+            setMessage({ message: `${text} ${result.guest.loyaltyPoints} points.` }, true);
+            if (manager) {
+              state.guestList = await api("guest-list", {}, "GET");
+              state.guestMessages = await api("guest-messages", {}, "GET");
+            }
+          } catch (error) {
+            setMessage(error);
+          }
+          state.busy = false;
+          draw();
+        },
+      }, "Mark redeemed") : null,
+      state.guestLookup?.referralLink ? h("p", { class: "guest-link" }, `Referral link: ${state.guestLookup.referralLink}`) : null,
+    ]) : null,
+    manager ? h("div", { class: "guest-admin" }, [
+      h("p", { class: "guest-actions" }, [
+        h("a", { href: "/.netlify/functions/staff?action=guest-csv" }, "Download CSV"),
+        h("button", {
+          class: "text-button",
+          type: "button",
+          onClick: async () => {
+            try {
+              const result = await api("guest-run", {});
+              const summary = result.summary || {};
+              setMessage({ message: `Texts checked. Dry-run ${summary.dryRun || 0}, sent ${summary.sent || 0}, failed ${summary.failed || 0}.` }, true);
+              state.guestMessages = await api("guest-messages", {}, "GET");
+            } catch (error) {
+              setMessage(error);
+            }
+            draw();
+          },
+        }, "Run scheduled texts"),
+      ]),
+      h("h2", {}, "Signups"),
+      (state.guestList?.guests || []).length ? h("ul", { class: "guest-list" }, state.guestList.guests.slice(0, 40).map((guest) => h("li", {}, [
+        h("strong", {}, guest.name),
+        ` · ${guest.reward.code} · ${guestStatusLabel(guest.reward.status)} · ${guest.phone}`,
+      ]))) : h("p", {}, "No signups yet."),
+      h("h2", {}, "Texts"),
+      h("p", {}, state.guestMessages?.live ? "Quo is configured. New texts send." : "Dry-run: texts are logged here and not sent until QUO_API_KEY and QUO_FROM_NUMBER are set."),
+      (state.guestMessages?.messages || []).length ? h("ul", { class: "guest-messages" }, state.guestMessages.messages.slice(0, 20).map((message) => h("li", {}, [
+        h("strong", {}, `${message.status} · ${message.type}`),
+        h("span", {}, ` ${message.name} · ${String(message.at).slice(0, 16).replace("T", " ")}`),
+        h("p", {}, message.body),
+      ]))) : h("p", {}, "No texts yet."),
+    ]) : null,
+  ]);
 }
 
 start();

@@ -4,10 +4,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createMemoryStore, handleStaffRequest } from "../netlify/functions/lib/staff-portal.mjs";
+import { createMemoryGuestStore } from "../netlify/functions/lib/guest-store.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.PORT || 4173);
 const store = createMemoryStore();
+const guestStore = createMemoryGuestStore();
 const env = {
   UK_STAFF_SETUP_SECRET: "demo-setup-secret",
   UK_STAFF_PIN_PEPPER: "demo-pepper",
@@ -114,6 +116,7 @@ const server = http.createServer(async (req, res) => {
     }
     const result = await handleStaffRequest({
       store,
+      guestStore,
       env,
       now: () => new Date(),
       ip: "127.0.0.1",

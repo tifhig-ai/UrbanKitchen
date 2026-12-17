@@ -8,3 +8,9 @@
 /connect-thanks /connect 302!
 /connect-thanks.html /connect 302!
 /june-special.html /june-special 301
+/table.html /table 301
+/table/chat.html /table/chat 301
+/table/feedback.html /table/feedback 301
+/table/card.html /table/card 301
+/sms-terms.html /sms-terms 301
+/netlify/functions/* /404.html 404

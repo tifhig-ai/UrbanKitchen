@@ -40,6 +40,7 @@ import {
   zoneId,
   zoneLabel,
 } from "./inventory.mjs";
+import { handleGuestStaffAction } from "./guest-staff.mjs";
 
 import crypto from "node:crypto";
 
@@ -1682,7 +1683,22 @@ export async function handleStaffRequest(ctx) {
     const body = ctx.body && typeof ctx.body === "object" ? ctx.body : {};
     const query = ctx.query || {};
     const action = String((method === "GET" ? query.action : body.action) || "");
-    const base = { store, secrets, roles, limits, env, now, headers, ip, body, query, today, sheets: ctx.sheets };
+    const base = {
+      store,
+      guestStore: ctx.guestStore || null,
+      sendText: ctx.sendText,
+      secrets,
+      roles,
+      limits,
+      env,
+      now,
+      headers,
+      ip,
+      body,
+      query,
+      today,
+      sheets: ctx.sheets,
+    };
 
     if (method === "GET") return await handleGet(action, base);
     if (method === "POST") return await handlePost(action, base);
@@ -1712,6 +1728,7 @@ async function handleGet(action, ctx) {
   }
 
   const actor = await actorFromRequest(ctx.store, ctx.secrets, ctx.headers, ctx.now);
+  if (action.startsWith("guest-")) return handleGuestStaffAction({ action, method: "GET", actor, ctx });
   if (action === "session") return respond(200, { ok: true, person: publicActor(actor), date: ctx.today, dateLabel: denverDateLabel(ctx.today) });
   if (action === "today") {
     await rememberToday(ctx.store, ctx.today, ctx.roles);
@@ -1749,6 +1766,7 @@ async function handlePost(action, ctx) {
   if (action === "logout") return logout(ctx);
 
   const actor = await actorFromRequest(ctx.store, ctx.secrets, ctx.headers, ctx.now);
+  if (action.startsWith("guest-")) return handleGuestStaffAction({ action, method: "POST", actor, ctx });
   if (action === "pick-role") return pickRole(ctx, actor);
   if (action === "toggle-task") return toggleTask(ctx, actor);
   if (action === "sign-off") return signOff(ctx, actor);
