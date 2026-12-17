@@ -160,14 +160,28 @@ if (reservationForm) {
       message: "Urban Kitchen is closed on Thanksgiving.",
     },
     "2026-12-24": {
-      services: new Set(["dinner"]),
-      message: "Christmas Eve dinner is closed. Brunch is available from 8:00 AM-2:00 PM.",
+      services: new Set(["brunch", "dinner"]),
+      message: "Urban Kitchen is closed on Christmas Eve.",
     },
     "2026-12-25": {
       services: new Set(["brunch", "dinner"]),
       message: "Urban Kitchen is closed on Christmas Day.",
     },
+    "2026-12-08": {
+      services: new Set(["dinner"]),
+      message: "Dinner is closed on Tuesday, December 8 for a private event. Brunch seating is available until 1 PM.",
+    },
   };
+  const dateTimeLimits = {
+    "2026-12-08": {
+      brunch: {
+        latest: "12:30",
+        note: "Dec 8: brunch seating until 1 PM only (last request time 12:30 PM).",
+        message: "Dec 8: brunch seating until 1 PM only. Please choose a time of 12:30 PM or earlier.",
+      },
+    },
+  };
+  const getDateTimeLimit = (service, date) => dateTimeLimits[date]?.[service] || null;
 
   const getHolidayClosure = (service, date) => {
     const closure = holidayClosures[date];
@@ -248,7 +262,9 @@ if (reservationForm) {
 
     const [start, end] = day === 0 || day === 6 ? windowConfig.weekend : windowConfig.weekday;
     const minLeadMs = reservationLeadTimesMs[service] || reservationLeadTimesMs.brunch;
+    const dateTimeLimit = getDateTimeLimit(service, dateValue);
     const availableTimes = buildTimes(start, end).filter((time) => {
+      if (dateTimeLimit && time > dateTimeLimit.latest) return false;
       const reservationDateTime = getReservationDateTime(dateValue, time);
       return reservationDateTime && reservationDateTime.getTime() - Date.now() >= minLeadMs;
     });
@@ -265,6 +281,7 @@ if (reservationForm) {
       timeHelp.textContent = availableTimes.length
         ? `${windowConfig.label} reservation requests are available from ${formatTimeLabel(start)} to ${formatTimeLabel(end)}. Please request at least ${leadHours} hour${leadHours === 1 ? "" : "s"} ahead.`
         : `No reservation times are available for that service and date with at least ${leadHours} hour${leadHours === 1 ? "" : "s"} notice.`;
+      if (dateTimeLimit) timeHelp.textContent = `${dateTimeLimit.note} ${timeHelp.textContent}`;
     }
   };
 
@@ -297,6 +314,11 @@ if (reservationForm) {
       const holidayClosure = getHolidayClosure(payload.service, payload.date);
       if (holidayClosure) {
         throw new Error(holidayClosure.message);
+      }
+
+      const dateTimeLimit = getDateTimeLimit(payload.service, payload.date);
+      if (dateTimeLimit && payload.time > dateTimeLimit.latest) {
+        throw new Error(dateTimeLimit.message);
       }
 
       if (payload.service === "brunch" && payload.date === getLocalDateString()) {

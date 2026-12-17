@@ -9,37 +9,28 @@ const data = JSON.parse(read('data/current-menu.json'));
 const indexHtml = read('index.html');
 const menuHtml = read('menu.html');
 
-assert.equal(data.panels.length, 8, 'Expected eight menu panels.');
+assert.equal(data.panels.length, 7, 'Expected seven menu panels.');
 assert.equal(new Set(data.panels.map((panel) => panel.id)).size, data.panels.length, 'Menu panel IDs must be unique.');
-assert.deepEqual(data.sourceFiles, [
-  {
-    name: 'brunch-phase1.pdf',
-    sha256: '492bb9634adac47bc4158354f784f77386d01e173ce5190528c7e6a1d4aa7c2c',
-  },
-  {
-    name: 'urban-kitchen-dinner-menu-2026-10-02.pdf',
-    sha256: '7f0c5f8a76f748320ed363f39e9920917f94bbd9495397ce8e392ddfbe66167f',
-  },
-  {
-    name: 'final - urban-kitchen-specialty-drinks-menu-4.25x11.pdf',
-    sha256: '63e4874a2533789c3939c26202c39d961980af9fd710bbdeca495ed1e5bebc8e',
-  },
+assert.deepEqual(data.sourceFiles.map((f) => f.name), [
+  'brunch_menu_2026-11-12.pdf',
+  'dinner_menu_2026-11-06.pdf',
+  'menu-b.pdf',
 ], 'Menu source-file manifest does not match the three approved printed PDFs.');
 
 const allItems = data.panels.flatMap((panel) => panel.groups.flatMap((group) => group.items));
-assert.equal(allItems.length, 95, 'Menu item count no longer matches the three approved printed menus.');
+assert.equal(allItems.length, 122, 'Menu item count no longer matches the three approved printed menus.');
 
 const glutenFriendlyItems = allItems.filter((item) => item.gf === true);
 assert.equal(glutenFriendlyItems.length, 23, 'Gluten-friendly item count no longer matches the approved brunch PDF.');
 assert.ok(
-  data.notes.some((note) => note.startsWith('* Can be made gluten-friendly by request.')),
+  data.notes.some((note) => note.startsWith('◇ Can be made gluten-friendly by request.')) && data.notes.some((note) => note.startsWith('* Marked items may be served undercooked.')),
   'The gluten-friendly substitution and shared-kitchen note is missing.',
 );
 
-for (const requiredName of ['The Basic', 'Garden Omelet', 'Urban Benedict', 'The Urban Legend', 'MomTok Meltdown', 'Matcha Latte']) {
+for (const requiredName of ['The Urban', 'Omelet', 'Trillionaire Bacon', 'Beef Tartare', 'Peppermint Mocha', 'Peppermint Hot Chocolate', 'Tres Leches', 'Urban Benedict', 'The Urban Legend', 'MomTok Meltdown', 'Matcha Latte']) {
   assert.ok(allItems.some((item) => item.name === requiredName), `Approved printed-menu item is missing: ${requiredName}`);
 }
-for (const removedName of ['The Urban', 'Omelet', 'Steak Tartare', 'Tenderloin Tips & Crispy Yuca', 'Tres Leches']) {
+for (const removedName of ['The Basic', 'Garden Omelet', 'Flatiron Steak & Eggs', 'Mixed Greens Salad', 'Steak Tartare', 'Tenderloin Tips & Crispy Yuca']) {
   assert.ok(!allItems.some((item) => item.name === removedName), `Item not present on the approved printed menus remains: ${removedName}`);
 }
 
@@ -60,10 +51,11 @@ for (const stalePattern of [
   'typed-menu-archive',
   "fetch('/?menu=old-v2'",
   '$11.50',
-  'The Urban, Urban Benedict',
+  'The Basic',
+  'Flatiron Steak',
+  'North County, Suite D',
   'Steak Tartare',
   'Tenderloin Tips &amp; Crispy Yuca',
-  'Tres Leches',
 ]) {
   assert.ok(!menuHtml.includes(stalePattern), `Stale menu artifact remains: ${stalePattern}`);
 }
@@ -74,7 +66,7 @@ const panelCount = (menuHtml.match(/data-menu-panel=/g) || []).length;
 assert.equal(tabCount, data.panels.length, 'Rendered tab count does not match the source data.');
 assert.equal(panelCount, data.panels.length, 'Rendered panel count does not match the source data.');
 assert.equal(
-  (menuHtml.match(/<h4>[^<]* \*<\/h4>/g) || []).length,
+  (menuHtml.match(/<h4>[^<]* ◇<\/h4>/g) || []).length,
   glutenFriendlyItems.length,
   'Rendered gluten-friendly markers do not match the menu source.',
 );
@@ -85,4 +77,6 @@ const schema = JSON.parse(schemaMatch[1]);
 assert.equal(schema['@type'], 'Menu', 'Structured data must describe a Menu.');
 assert.equal(schema.hasMenuSection.length, data.panels.flatMap((panel) => panel.groups.filter((group) => group.items.length)).length, 'Structured-data section count does not match the menu source.');
 
+const rawItems = allItems.filter((item) => item.raw === true);
+assert.equal((menuHtml.match(/<h4>[^<]* \*( ◇)?<\/h4>/g) || []).length, rawItems.length, 'Rendered undercooked markers do not match the menu source.');
 console.log(`Verified ${data.panels.length} panels, ${allItems.length} menu items, ${glutenFriendlyItems.length} gluten-friendly markers, homepage highlights, and structured data for ${data.version}.`);

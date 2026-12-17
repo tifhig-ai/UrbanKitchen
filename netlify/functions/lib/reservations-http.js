@@ -2,7 +2,7 @@ const crypto = require("crypto");
 
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const GOOGLE_CALENDAR_SCOPE = "https://www.googleapis.com/auth/calendar.events";
-const RESTAURANT_LOCATION = "Urban Kitchen, 425 S. North County, Suite D, Pleasant Grove, UT";
+const RESTAURANT_LOCATION = "Urban Kitchen, 425 S N County Blvd Suite D, Pleasant Grove, UT";
 const RESTAURANT_TIME_ZONE = "America/Denver";
 const RESERVATION_LEAD_TIMES_MS = {
   brunch: 2 * 60 * 60 * 1000,
@@ -26,14 +26,29 @@ const HOLIDAY_CLOSURES = {
     message: "Urban Kitchen is closed on Thanksgiving.",
   },
   "2026-12-24": {
-    services: new Set(["dinner"]),
-    message: "Christmas Eve dinner is closed. Brunch is available from 8:00 AM-2:00 PM.",
+    services: new Set(["brunch", "dinner"]),
+    message: "Urban Kitchen is closed on Christmas Eve.",
   },
   "2026-12-25": {
     services: new Set(["brunch", "dinner"]),
     message: "Urban Kitchen is closed on Christmas Day.",
   },
+  "2026-12-08": {
+    services: new Set(["dinner"]),
+    message: "Dinner is closed on Tuesday, December 8 for a private event. Brunch seating is available until 1 PM.",
+  },
 };
+// Per-date seating limits: latest bookable slot for a service on a given date.
+const DATE_TIME_LIMITS = {
+  "2026-12-08": {
+    brunch: {
+      latest: "12:30",
+      message: "Dec 8: brunch seating until 1 PM only. Please choose a time of 12:30 PM or earlier.",
+    },
+  },
+};
+
+const getDateTimeLimit = (service, date) => DATE_TIME_LIMITS[date]?.[service] || null;
 
 const getHolidayClosure = (service, date) => {
   const closure = HOLIDAY_CLOSURES[date];
@@ -240,6 +255,10 @@ exports.handler = async (event) => {
   const holidayClosure = getHolidayClosure(service, date);
   if (holidayClosure) {
     return jsonResponse(400, { error: holidayClosure.message });
+  }
+  const dateTimeLimit = getDateTimeLimit(service, date);
+  if (dateTimeLimit && toMinutes(time) !== null && toMinutes(time) > toMinutes(dateTimeLimit.latest)) {
+    return jsonResponse(400, { error: dateTimeLimit.message });
   }
   if (!isAllowedReservationTime(service, date, time)) {
     return jsonResponse(400, { error: "Please choose a reservation time within our current hours." });

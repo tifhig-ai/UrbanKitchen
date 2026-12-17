@@ -87,6 +87,13 @@ export default async (request) => {
         UK_STAFF_SETUP_SECRET: readEnv("UK_STAFF_SETUP_SECRET"),
         UK_STAFF_PIN_PEPPER: readEnv("UK_STAFF_PIN_PEPPER"),
         UK_STAFF_SESSION_SECRET: readEnv("UK_STAFF_SESSION_SECRET"),
+        GOOGLE_SA_KEY_B64: readEnv("GOOGLE_SA_KEY_B64"),
+        INVENTORY_SHEET_ID: readEnv("INVENTORY_SHEET_ID"),
+        CONTEXT: readEnv("CONTEXT"),
+        URL: readEnv("URL"),
+        DEPLOY_URL: readEnv("DEPLOY_URL"),
+        DEPLOY_PRIME_URL: readEnv("DEPLOY_PRIME_URL"),
+        UK_INVENTORY_LIVE: readEnv("UK_INVENTORY_LIVE"),
       },
     });
     return new Response(result.body, { status: result.statusCode, headers: result.headers });
