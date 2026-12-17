@@ -1,17 +1,16 @@
 const GOOGLE_PLACE_DETAILS_URL = "https://maps.googleapis.com/maps/api/place/details/json";
 
-const jsonResponse = (statusCode, body, cacheSeconds = 0) => ({
-  statusCode,
+const jsonResponse = (statusCode, body, cacheSeconds = 0) => new Response(JSON.stringify(body), {
+  status: statusCode,
   headers: {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": cacheSeconds
       ? `public, max-age=300, s-maxage=${cacheSeconds}, stale-while-revalidate=86400`
       : "no-store",
   },
-  body: JSON.stringify(body),
 });
 
-exports.handler = async () => {
+export default async () => {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask the menu | Urban Kitchen</title>
+    <meta name="description" content="Ask Urban Kitchen about today's menu. Nothing is ordered from this chat." />
+    <link rel="canonical" href="https://urbankitchen-pg.com/table/chat" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#070706" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/table.css" />
+  </head>
+  <body class="subpage" data-page="chat">
+    <header class="site-header is-scrolled" data-header>
+      <a class="brand" href="/" aria-label="Urban Kitchen home"><span class="brand-mark">urban.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/about">About</a>
+        <a href="/menu">Menu</a>
+        <a href="/location">Visit</a>
+        <a href="/table">Table offer</a>
+        <a class="nav-reserve" href="/reservations">Reserve a Table</a>
+      </nav>
+    </header>
+    <main class="table-journey">
+      <p class="eyebrow">At the table</p>
+      <h1>ask the menu <em>anything.</em></h1>
+      <p class="table-kicker"><a href="/menu">Full menu</a> · This chat does not place an order.</p>
+      <section class="chat-panel">
+        <div class="chat-log" data-log aria-live="polite"></div>
+        <ul class="suggestions" data-suggestions></ul>
+        <form class="chat-form" data-chat-form>
+          <label class="sr-only" for="menu-question">Question</label>
+          <input id="menu-question" name="message" maxlength="500" placeholder="What is the berry french toast like?" autocomplete="off" />
+          <button class="button button-dark" type="submit">Ask</button>
+        </form>
+        <section class="my-list">
+          <h2>My list</h2>
+          <p class="table-note">Show this to your server. We don't send it to the kitchen.</p>
+          <ul class="dish-list" data-list></ul>
+        </section>
+        <p><a href="/table/feedback">After the meal, rate your visit</a></p>
+      </section>
+    </main>
+    <script src="/script.js"></script>
+    <script src="/table.js"></script>
+  </body>
+</html>

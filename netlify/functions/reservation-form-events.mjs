@@ -1,4 +1,4 @@
-import reservations from "./reservations.js";
+import reservations from "./lib/reservations-http.js";
 
 const RESERVATION_FORM_NAMES = new Set([
   "urban-kitchen-reservations",

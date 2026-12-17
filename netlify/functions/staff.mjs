@@ -1,5 +1,7 @@
 import { handleStaffRequest } from "./lib/staff-portal.mjs";
 import { createNetlifyStaffStore } from "./lib/staff-blobs.mjs";
+import { createNetlifyGuestStore } from "./lib/guest-store.mjs";
+import { sendQuoMessage } from "./lib/quo.mjs";
 
 // Prefer the Netlify runtime helper. process.env covers local Node, tests, and
 // the values Netlify still injects when Netlify.env is absent.
@@ -87,7 +89,31 @@ export default async (request) => {
         UK_STAFF_SETUP_SECRET: readEnv("UK_STAFF_SETUP_SECRET"),
         UK_STAFF_PIN_PEPPER: readEnv("UK_STAFF_PIN_PEPPER"),
         UK_STAFF_SESSION_SECRET: readEnv("UK_STAFF_SESSION_SECRET"),
+        GOOGLE_SA_KEY_B64: readEnv("GOOGLE_SA_KEY_B64"),
+        INVENTORY_SHEET_ID: readEnv("INVENTORY_SHEET_ID"),
+        CONTEXT: readEnv("CONTEXT"),
+        URL: readEnv("URL"),
+        DEPLOY_URL: readEnv("DEPLOY_URL"),
+        DEPLOY_PRIME_URL: readEnv("DEPLOY_PRIME_URL"),
+        UK_INVENTORY_LIVE: readEnv("UK_INVENTORY_LIVE"),
+        QUO_API_KEY: readEnv("QUO_API_KEY"),
+        QUO_FROM_NUMBER: readEnv("QUO_FROM_NUMBER"),
+        QUO_API_VERSION: readEnv("QUO_API_VERSION"),
       },
+      guestStore: createNetlifyGuestStore({
+        CONTEXT: readEnv("CONTEXT"),
+        URL: readEnv("URL"),
+        DEPLOY_URL: readEnv("DEPLOY_URL"),
+        DEPLOY_PRIME_URL: readEnv("DEPLOY_PRIME_URL"),
+      }),
+      sendText: (payload) => sendQuoMessage({
+        env: {
+          QUO_API_KEY: readEnv("QUO_API_KEY"),
+          QUO_FROM_NUMBER: readEnv("QUO_FROM_NUMBER"),
+          QUO_API_VERSION: readEnv("QUO_API_VERSION"),
+        },
+        ...payload,
+      }),
     });
     return new Response(result.body, { status: result.statusCode, headers: result.headers });
   } catch (error) {

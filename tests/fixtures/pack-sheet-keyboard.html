@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../staff/staff.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #333; }
+    .staff-app { height: 844px; width: 390px; }
+  </style>
+</head>
+<body>
+  <div class="staff-app">
+    <header class="topbar"><span class="brand-mark">urban kitchen</span></header>
+    <main class="staff-main" style="height: 760px;">
+      <p>Background content that should not scroll.</p>
+    </main>
+    <div class="pack-sheet-overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="pack-sheet-title">
+      <form class="pack-sheet">
+        <h2 id="pack-sheet-title">AVOCADO HASS BRKNG #2 RNDM PAK</h2>
+        <label class="field">How many units in 1 case?<input class="pack-sheet-qty" type="text" inputmode="decimal" value=""></label>
+        <label class="field">Unit name
+          <select class="pack-sheet-unit" aria-label="Unit name">
+            <option>bag</option>
+            <option>bottle</option>
+            <option>lb</option>
+            <option selected>pkg</option>
+            <option>unit</option>
+            <option value="__add__">+ Add new unit…</option>
+          </select>
+        </label>
+        <div class="pack-sheet-add-unit" id="add-unit-row" hidden>
+          <input class="pack-sheet-new-unit" type="text" placeholder="bag" aria-label="New unit name">
+          <button class="button" type="button">Save</button>
+        </div>
+        <p class="hint">For example, 1 case = 10 bags.</p>
+        <div class="split pack-sheet-actions">
+          <button class="button" type="submit">Save</button>
+          <button class="button button-secondary" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../../staff/pack-sheet-viewport.js"></script>
+</body>
+</html>

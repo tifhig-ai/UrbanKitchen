@@ -17,7 +17,9 @@ const escapeHtml = (value = '') => String(value)
   .replaceAll("'", '&#39;');
 
 const displayPrice = (item) => item.priceLabel || (Number.isFinite(item.price) ? `$${item.price}` : '');
-const itemName = (item) => `${escapeHtml(item.name)}${item.gf ? ' *' : ''}`;
+const itemName = (item) => `${escapeHtml(item.name)}${item.raw ? ' *' : ''}${item.gf ? ' ◇' : ''}`;
+const brunchItems = menu.panels.filter((panel) => panel.id !== 'dinner').flatMap((panel) => panel.groups.flatMap((group) => group.items));
+const highlightName = (item) => itemName(brunchItems.find((menuItem) => menuItem.name === item.name) || item);
 
 const renderItem = (item) => {
   const description = item.description ? `<p>${escapeHtml(item.description)}</p>` : '';
@@ -61,7 +63,7 @@ const renderHighlights = () => `<!-- GENERATED_HIGHLIGHTS_START: edit data/curre
         <div class="home-menu-highlights reveal">
           ${menu.highlights.map((item) => `<article class="featured-dish">
             <span>${escapeHtml(item.category)}</span>
-            <h3>${escapeHtml(item.name)}</h3>
+            <h3>${highlightName(item)}</h3>
             <p>${escapeHtml(item.description)}</p>
             <strong>${escapeHtml(displayPrice(item))}</strong>
           </article>`).join('\n          ')}
@@ -104,7 +106,7 @@ const schema = {
     telephone: '+1-801-406-2010',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '425 S. North County, Suite D',
+      streetAddress: '425 S N County Blvd Suite D',
       addressLocality: 'Pleasant Grove',
       addressRegion: 'UT',
       addressCountry: 'US',
@@ -183,10 +185,10 @@ if (seoStart !== -1) {
           <p>Start with breakfast, sweet or savory brunch, sandwiches, salads, fresh juice, coffee, and kids meals. Return for Croatian and Mediterranean inspired small plates, steaks, chicken, pork, seafood, pasta, and desserts at dinner.</p>
         </div>
         <div class="menu-seo-grid">
-          <article><h3>Breakfast favorites</h3><p>The Basic, Urban Benedict, Breakfast Burrito, Flatiron Steak &amp; Eggs, Berry Mascarpone French Toast, and skillets anchor the brunch menu.</p></article>
+          <article><h3>Breakfast favorites</h3><p>Trillionaire Bacon, The Urban, Urban Benedict, Breakfast Burrito, Steak &amp; Eggs, Prime Filet &amp; Eggs, Berry Mascarpone French Toast, and skillets anchor the brunch menu.</p></article>
           <article><h3>Fresh juice and specialty drinks</h3><p>Choose fresh-squeezed orange juice, rotating fruit-and-orange blends, seasonal specialty coffee, zero-proof Red Bull mocktails, chai, matcha, tea, and hot chocolate.</p></article>
           <article><h3>Lunch and lighter plates</h3><p>Sandwiches, soup, Burrata Salad, and Classic Caesar cover quick lunches and slower midday gatherings.</p></article>
-          <article><h3>Dinner every night</h3><p>Dinner features tuna tartare, salads, prime filet mignon, braised short rib, chicken, porchetta, seafood risotto, pasta, and desserts.</p></article>
+          <article><h3>Dinner every night</h3><p>Dinner features tuna and beef tartare, chili prawns, arancini, salads, sandwiches, prime filet mignon, tenderloin tips, braised short rib, chicken, porchetta, seafood risotto, shrimp tacos, pasta, pumpkin gnocchi, crepes, pancakes, and desserts.</p></article>
         </div>
         <div class="menu-seo-links">
           <a class="button button-dark" href="location.html">Hours &amp; Directions</a>

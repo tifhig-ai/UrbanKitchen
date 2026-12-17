@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { createFormSubmittedHandler } from "../netlify/functions/reservation-form-events.mjs";
-import reservations from "../netlify/functions/reservations.js";
+import reservations from "../netlify/functions/lib/reservations-http.js";
 
 test("ignores non-reservation forms", async () => {
   let calls = 0;

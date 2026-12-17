@@ -1,0 +1,292 @@
+/* Table QR journey. Brand tokens match styles.css. Mobile first. */
+
+.table-journey {
+  width: min(440px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 72px;
+}
+
+.table-journey h1 {
+  max-width: none;
+  margin-bottom: 14px;
+  font-size: clamp(2.45rem, 11vw, 3.5rem);
+  line-height: 0.94;
+}
+
+.table-journey h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.table-kicker {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.table-note,
+.fine-print {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.table-form,
+.chat-panel,
+.feedback-panel,
+.success-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.table-form label,
+.feedback-panel label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.table-form .consent {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.table-form input,
+.table-form select,
+.chat-form input,
+.feedback-panel textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 1rem/1.4 Inter, Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.birthday-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 10px;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.consent input {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin-top: 2px;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+}
+
+.table-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.table-journey .button,
+.chat-form button,
+.feedback-panel .button {
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+  letter-spacing: 0.14em;
+}
+
+.form-error {
+  margin: 0;
+  color: #8c2f22;
+  font-weight: 600;
+}
+
+.code-plate {
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: #173c31;
+  color: var(--paper);
+}
+
+.code-plate p {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.code-plate strong {
+  display: block;
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.chat-log {
+  display: grid;
+  gap: 10px;
+  min-height: 180px;
+}
+
+.bubble {
+  max-width: 92%;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.bubble.mine {
+  justify-self: end;
+  background: var(--cream);
+}
+
+.suggestions, .dish-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion, .dish-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.suggestion button, .text-link {
+  border: 0;
+  background: transparent;
+  color: #173c31;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.my-list {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.stars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.stars button {
+  min-height: 52px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stars button[aria-pressed="true"] {
+  background: #173c31;
+  color: var(--paper);
+  border-color: #173c31;
+}
+
+.review-invite {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.tent-page {
+  width: min(420px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+
+.tent {
+  padding: 28px 22px 32px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.tent .brand-mark {
+  font-size: 1.4rem;
+}
+
+.tent h1 {
+  margin: 12px 0;
+  font-size: 2.2rem;
+  text-transform: lowercase;
+}
+
+.tent h1 em {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.tent img {
+  width: 220px;
+  height: 220px;
+  margin: 12px auto;
+}
+
+.fold {
+  margin-top: 18px;
+  border-top: 1px dashed var(--muted);
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.table-number {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media print {
+  .no-print, .site-header, .footer { display: none !important; }
+  body { background: white; }
+  .tent { border: 0; }
+}
